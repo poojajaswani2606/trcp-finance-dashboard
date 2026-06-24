@@ -263,10 +263,9 @@ tr:hover td{background:#FAFAF8}
   <div class="section">What To Do Next</div>
   <div class="card">
     <div class="action"><div class="anum">1</div><div><strong>✅ ITR FY 2025-26 — Due 31 Jul 2026 (APPLICABLE)</strong> — Export P&amp;L from Zoho Books (Apr 2025–Mar 2026). File ITR-3 or ITR-4 on incometax.gov.in under your PAN as sole proprietor.</div></div>
-    <div class="action"><div class="anum">2</div><div><strong>Advance Tax — Only if liability &gt; ₹10,000 (check before paying)</strong> — Under the new tax regime, if your total income is below ₹12L, your tax liability is zero and no advance tax is due. Watch your India tab running total. If you exceed ₹12L, pay instalments by 15 Sep, 15 Dec, 15 Mar.</div></div>
-    <div class="action"><div class="anum">3</div><div><strong>GST — NOT currently applicable (watch ₹20L threshold)</strong> — You are not registered for GST. No GSTR filings required. If annual income crosses ₹20L in any FY, registration becomes mandatory within 30 days. This dashboard tracks your running total.</div></div>
-    <div class="action"><div class="anum">4</div><div><strong>TDS credits — collect Form 16A from clients who deduct TDS</strong> — If any client deducts TDS on payments to you, collect Form 16A quarterly. Claim credit when filing ITR — this reduces your tax or generates a refund.</div></div>
-    <div class="action"><div class="anum">5</div><div><strong>Not applicable to you:</strong> GSTR-1 / GSTR-3B / GSTR-9 (no GST registration), TDS returns (no employees), MCA filings (not a company), EPF/ESI (no employees).</div></div>
+    <div class="action"><div class="anum">2</div><div><strong>GST — NOT applicable (watch ₹20L threshold)</strong> — You are not registered for GST. No GSTR filings required. If annual income crosses ₹20L in any FY, registration becomes mandatory within 30 days. This dashboard tracks your running total.</div></div>
+    <div class="action"><div class="anum">3</div><div><strong>TDS credits — collect Form 16A from clients who deduct TDS</strong> — If any client deducts TDS on payments to you, collect Form 16A quarterly. Claim credit when filing ITR — this reduces your tax or generates a refund.</div></div>
+    <div class="action"><div class="anum">4</div><div><strong>Not applicable to you:</strong> Advance Tax (income below ₹12L new regime = zero tax), GSTR-1 / GSTR-3B / GSTR-9 (no GST registration), TDS returns (no employees), MCA filings (not a company), EPF/ESI (no employees).</div></div>
   </div>
 </div>
 
@@ -473,9 +472,6 @@ const DEADLINES = [
   // INDIA — Sole Proprietorship, No GST, Personal PAN
   // NOT applicable: GSTR-1, GSTR-3B, GSTR-9 (not GST registered), TDS filings (no employees/contractors), MCA filings (not a company)
   {id:'in-itr-2526',c:'India',name:'ITR Filing — FY 2025-26 (AY 2026-27)',date:'2026-07-31',note:'✅ APPLICABLE — Tanisha Venkani, sole proprietor. File ITR-3 or ITR-4 at incometax.gov.in. Export P&L from Zoho Books (Apr 2025–Mar 2026) before filing.'},
-  {id:'in-adv-q2',c:'India',name:'Advance Tax Q2 — FY 2026-27 (if applicable)',date:'2026-09-15',note:'Only required if total tax liability for the year exceeds ₹10,000. Under new regime, income below ₹12L = zero tax = no advance tax due. Skip if income is below threshold.'},
-  {id:'in-adv-q3',c:'India',name:'Advance Tax Q3 — FY 2026-27 (if applicable)',date:'2026-12-15',note:'Only required if total tax liability >₹10,000. Monitor your running FY income in the India tab. Skip if income is below ₹12L new-regime threshold.'},
-  {id:'in-adv-q4',c:'India',name:'Advance Tax Q4 — FY 2026-27 (if applicable)',date:'2027-03-15',note:'Final instalment. Only if tax liability >₹10,000. Check your India tab running total.'},
   {id:'in-itr-2627',c:'India',name:'ITR Filing — FY 2026-27 (AY 2027-28)',date:'2027-07-31',note:'✅ APPLICABLE — File ITR-3/ITR-4. Export Zoho Books P&L for Apr 2026–Mar 2027.'},
   // UAE — The Right Click Projects F.Z.C, Ajman Free Zone
   {id:'uae-penalty-pay',c:'UAE',name:'🚨 Pay AED 10,000 CT Penalty — Due in 9 days',date:'2026-07-03',note:'URGENT — Penalty issued by FTA on 24 Jun 2026 (TRN: 10547708940001). Pay immediately via EmaraTax (eservices.tax.gov.ae) → My Payments. Failure to pay adds further penalties.',urgent:true},
