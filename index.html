@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Right Click Projects — Finance & Tax Dashboard</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#F5F4F0;
+  --card:#FFFFFF;
+  --border:#E4E2DC;
+  --border-soft:#EEECE7;
+  --text:#18181B;
+  --muted:#71717A;
+  --muted-light:#A1A1AA;
+
+  --india:#B84A0E;
+  --india-bg:#FFF4EE;
+  --india-border:#F5C5A8;
+
+  --uae:#0B6E4F;
+  --uae-bg:#EDFAF3;
+  --uae-border:#A3D9BF;
+
+  --usa:#1B3F8B;
+  --usa-bg:#EEF2FC;
+  --usa-border:#ADBDE8;
+
+  --status-red:#9B1C1C;
+  --status-red-bg:#FEF3F2;
+  --status-red-border:#FECDCA;
+
+  --status-amber:#7C3A00;
+  --status-amber-bg:#FFFAEB;
+  --status-amber-border:#FEDF89;
+
+  --status-green:#065F46;
+  --status-green-bg:#ECFDF5;
+  --status-green-border:#A7F3D0;
+
+  --status-done:#52525B;
+  --status-done-bg:#F4F4F5;
+  --status-done-border:#D4D4D8;
+
+  --accent:#1B3F8B;
+  --accent-hover:#152F6A;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+
+/* HEADER */
+.header{background:#111827;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.header-title{font-size:15px;font-weight:700;color:#F9FAFB;letter-spacing:-.01em}
+.header-sub{font-size:11px;color:#9CA3AF;margin-top:2px}
+.header-right{font-size:11px;color:#6B7280}
+
+/* DISCLAIMER */
+.disclaimer{background:#FFFAEB;border:1px solid var(--status-amber-border);border-radius:8px;padding:10px 16px;margin:14px 24px 0;font-size:12px;color:var(--status-amber);line-height:1.6}
+.disclaimer strong{color:#5C2A00}
+
+/* TABS */
+.tabs{display:flex;padding:0 24px;border-bottom:1px solid var(--border);background:#1F2937;overflow-x:auto;gap:0}
+.tab{padding:11px 18px;cursor:pointer;font-size:13px;font-weight:500;color:#9CA3AF;border-bottom:2px solid transparent;white-space:nowrap;transition:all .15s;user-select:none}
+.tab:hover{color:#E5E7EB}
+.tab.active{color:#FFFFFF;border-bottom-color:#60A5FA}
+
+/* LAYOUT */
+.content{padding:20px 24px;max-width:1200px}
+.tab-pane{display:none}.tab-pane.active{display:block}
+
+/* GRID */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+
+/* SECTION TITLE */
+.section{margin:22px 0 10px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted-light)}
+.section:first-child{margin-top:0}
+
+/* CARD */
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px}
+
+/* STAT CARDS */
+.stat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px}
+.stat-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted-light)}
+.stat-value{font-size:24px;font-weight:700;margin-top:5px;line-height:1.15;letter-spacing:-.02em}
+.stat-sub{font-size:11px;color:var(--muted);margin-top:3px}
+
+/* DEADLINE CARDS */
+.dl-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;display:flex;align-items:flex-start;gap:14px;margin-bottom:8px}
+.dl-card.done{opacity:.5}
+.dl-left{flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:80px}
+.badge{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;border:1px solid;white-space:nowrap;letter-spacing:.01em}
+.badge.red{background:var(--status-red-bg);color:var(--status-red);border-color:var(--status-red-border)}
+.badge.amber{background:var(--status-amber-bg);color:var(--status-amber);border-color:var(--status-amber-border)}
+.badge.green{background:var(--status-green-bg);color:var(--status-green);border-color:var(--status-green-border)}
+.badge.done{background:var(--status-done-bg);color:var(--status-done);border-color:var(--status-done-border)}
+.dl-date{font-size:10px;color:var(--muted-light);font-variant-numeric:tabular-nums}
+.dl-info{flex:1;min-width:0}
+.dl-name{font-size:13px;font-weight:600;color:var(--text);line-height:1.4}
+.dl-note{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.5}
+.ctag{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;margin-right:6px;vertical-align:middle;border:1px solid}
+.ctag-india{background:var(--india-bg);color:var(--india);border-color:var(--india-border)}
+.ctag-uae{background:var(--uae-bg);color:var(--uae);border-color:var(--uae-border)}
+.ctag-usa{background:var(--usa-bg);color:var(--usa);border-color:var(--usa-border)}
+.done-btn{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:5px 12px;font-size:11px;font-weight:500;cursor:pointer;color:var(--muted);white-space:nowrap;transition:all .15s;flex-shrink:0}
+.done-btn:hover{background:var(--status-green-bg);color:var(--status-green);border-color:var(--status-green-border)}
+.done-btn.active{background:var(--status-green-bg);color:var(--status-green);border-color:var(--status-green-border)}
+
+/* ALERTS */
+.alert{border-radius:8px;padding:12px 16px;margin-bottom:12px;font-size:13px;line-height:1.6;border:1px solid}
+.alert-red{background:var(--status-red-bg);border-color:var(--status-red-border);color:var(--status-red)}
+.alert-amber{background:var(--status-amber-bg);border-color:var(--status-amber-border);color:var(--status-amber)}
+.alert-green{background:var(--status-green-bg);border-color:var(--status-green-border);color:var(--status-green)}
+
+/* FX BAR */
+.fx-bar{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 16px;margin-bottom:16px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.fx-bar strong{color:var(--text);font-weight:600}
+.fx-input{width:68px;padding:4px 8px;border:1px solid var(--border);border-radius:5px;font-size:12px;color:var(--text);background:var(--bg)}
+
+/* FORM */
+.add-form{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px}
+.form-row{display:grid;grid-template-columns:130px 110px 140px 1fr 90px;gap:10px;align-items:end}
+.fgroup{display:flex;flex-direction:column;gap:4px}
+.flabel{font-size:10px;font-weight:700;color:var(--muted-light);text-transform:uppercase;letter-spacing:.05em}
+.finput,.fselect{padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:13px;color:var(--text);background:var(--bg);outline:none;transition:border .15s}
+.finput:focus,.fselect:focus{border-color:var(--accent);background:#fff}
+.btn-add{background:var(--accent);color:#fff;border:none;border-radius:6px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;width:100%;letter-spacing:.01em}
+.btn-add:hover{background:var(--accent-hover)}
+.btn-del{background:none;border:none;color:var(--border);cursor:pointer;font-size:15px;padding:4px 6px;border-radius:4px;transition:all .15s}
+.btn-del:hover{color:var(--status-red);background:var(--status-red-bg)}
+
+/* TABLE */
+.tbl-wrap{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:16px}
+table{width:100%;border-collapse:collapse}
+th{background:#FAFAF8;padding:9px 14px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-light);border-bottom:1px solid var(--border)}
+td{padding:11px 14px;border-bottom:1px solid var(--border-soft);font-size:13px;color:var(--text)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#FAFAF8}
+.empty{text-align:center;padding:28px;color:var(--muted-light);font-size:13px}
+
+/* DETAILS GRID */
+.dg{display:grid;grid-template-columns:175px 1fr;gap:6px 16px;font-size:13px;line-height:1.75}
+.dg-k{color:var(--muted)}
+.dg-v{font-weight:500;color:var(--text)}
+
+/* ACTION ITEMS */
+.action{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--border-soft)}
+.action:last-child{border-bottom:none}
+.anum{background:var(--accent);color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px}
+
+/* ENTITY HEADER */
+.entity-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.entity-stripe{width:4px;height:44px;border-radius:3px;flex-shrink:0;margin-top:2px}
+.entity-name{font-size:16px;font-weight:700;letter-spacing:-.01em}
+.entity-sub{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.5}
+
+/* FILTER BAR */
+.filter-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
+.filter-group{display:flex;border:1px solid var(--border);border-radius:7px;overflow:hidden}
+.filter-btn{background:none;border:none;padding:6px 16px;font-size:12px;font-weight:600;cursor:pointer;color:var(--muted);transition:all .15s;white-space:nowrap}
+.filter-btn:hover{color:var(--text);background:var(--bg)}
+.filter-btn.active{background:var(--accent);color:#fff}
+
+/* SUMMARY CARDS */
+.sum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.sum-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px}
+.sum-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted-light)}
+.sum-value{font-size:22px;font-weight:700;margin-top:4px;letter-spacing:-.02em}
+.sum-sub{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* NO DATA STATE */
+.no-data{background:var(--card);border:1px dashed var(--border);border-radius:10px;padding:40px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:16px}
+.no-data strong{display:block;font-size:14px;color:var(--text);margin-bottom:6px}
+
+@media(max-width:768px){
+  .grid-2,.grid-3,.grid-5{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr 1fr}
+  .content{padding:14px 16px}
+  .tabs{padding:0 16px}
+  .disclaimer{margin:10px 16px 0}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="header-title">The Right Click Projects — Finance &amp; Tax Dashboard</div>
+    <div class="header-sub">India · UAE · USA &nbsp;|&nbsp; Self-managed · Internal only</div>
+  </div>
+  <div class="header-right" id="ts"></div>
+</div>
+
+<div class="disclaimer">
+  ⚠️ <strong>Important disclaimer:</strong> This dashboard only tracks what you enter. All tax dates, filing requirements, and figures must be verified with your accountants and official government sources before acting. This tool does not file, submit, or pay anything on your behalf. Tanisha Venkani confirms all dates and figures with relevant authorities.
+</div>
+
+<div class="tabs">
+  <div class="tab active" data-tab="overview" onclick="switchTab(this)">📊 Overview</div>
+  <div class="tab" data-tab="india" onclick="switchTab(this)">🇮🇳 India</div>
+  <div class="tab" data-tab="uae" onclick="switchTab(this)">🇦🇪 UAE</div>
+  <div class="tab" data-tab="usa" onclick="switchTab(this)">🇺🇸 USA</div>
+  <div class="tab" data-tab="calendar" onclick="switchTab(this)">📅 Compliance Calendar</div>
+  <div class="tab" data-tab="upload" onclick="switchTab(this)">📤 Upload Data</div>
+</div>
+
+<div class="content">
+
+<!-- ══════════════════════════════════════════════════════════
+     OVERVIEW
+══════════════════════════════════════════════════════════ -->
+<div id="pane-overview" class="tab-pane active">
+
+  <div class="fx-bar">
+    <strong>FX Rates (enter manually — verify before use)</strong>
+    <span>USD 1 = INR <input class="fx-input" id="fx-inr" type="number" value="84" onchange="render()"></span>
+    <span>USD 1 = AED <input class="fx-input" id="fx-aed" type="number" value="3.67" onchange="render()"></span>
+    <span style="margin-left:auto;font-size:11px">Display currency: USD · Update rates before reviewing totals</span>
+  </div>
+
+  <div id="ov-alerts"></div>
+
+  <div class="grid-5" id="ov-stats" style="margin-bottom:18px"></div>
+
+  <div class="section">Upcoming Deadlines — All Countries</div>
+  <div id="ov-deadlines"></div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     INDIA
+══════════════════════════════════════════════════════════ -->
+<div id="pane-india" class="tab-pane">
+  <div class="entity-header">
+    <div class="entity-stripe" style="background:var(--india)"></div>
+    <div>
+      <div class="entity-name">India — Sole Proprietorship</div>
+      <div class="entity-sub">Tanisha Venkani · Personal name · Zoho Books · FY April–March · No GST · Self-managed</div>
+    </div>
+  </div>
+
+  <div class="filter-bar" style="margin-bottom:18px">
+    <div class="filter-group">
+      <button class="filter-btn active" onclick="setFilter('india','monthly',this)">Monthly</button>
+      <button class="filter-btn" onclick="setFilter('india','quarterly',this)">Quarterly</button>
+      <button class="filter-btn" onclick="setFilter('india','yearly',this)">Yearly</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)">
+      FY <select class="fselect" id="india-fy" onchange="renderIndia()" style="padding:5px 8px;font-size:12px;width:auto">
+        <option value="2026">2025–26</option>
+        <option value="2027">2026–27</option>
+        <option value="2028">2027–28</option>
+      </select>
+    </div>
+    <span style="font-size:11px;color:var(--muted-light)">Data from Zoho Books uploads</span>
+  </div>
+  <div id="india-filtered-view"></div>
+
+  <div class="section">Compliance — India</div>
+  <div id="india-dl"></div>
+
+  <div class="section">What To Do Next</div>
+  <div class="card">
+    <div class="action"><div class="anum">1</div><div><strong>ITR FY 2025-26</strong> — Due 31 July 2026. Export P&amp;L from Zoho Books for Apr 2025–Mar 2026. File on Income Tax portal (incometax.gov.in) under your PAN.</div></div>
+    <div class="action"><div class="anum">2</div><div><strong>Advance Tax</strong> — Required only if total tax liability exceeds ₹10,000. Under the new regime, income below ₹12L is zero-tax. Watch your running total here. Instalments: 15 Jun, 15 Sep, 15 Dec, 15 Mar.</div></div>
+    <div class="action"><div class="anum">3</div><div><strong>GST threshold watch</strong> — You are not registered. If annual income crosses ₹20L, GST registration becomes mandatory. This dashboard tracks your running total.</div></div>
+    <div class="action"><div class="anum">4</div><div><strong>TDS credits</strong> — If clients deduct TDS on your payments, collect Form 16A each quarter. Claim credit when filing ITR to get a refund if applicable.</div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     UAE
+══════════════════════════════════════════════════════════ -->
+<div id="pane-uae" class="tab-pane">
+  <div class="entity-header">
+    <div class="entity-stripe" style="background:var(--uae)"></div>
+    <div>
+      <div class="entity-name">UAE — The Right Click Projects F.Z.C</div>
+      <div class="entity-sub">Ajman Free Zone · Reg. 49346 · TRN: 10547708940001 · Self-managed · Bank account not yet open</div>
+    </div>
+  </div>
+
+  <div class="alert alert-red">🚨 <strong>Outstanding: AED 10,000 CT Late Registration Penalty</strong> — Issued by FTA on 24 June 2026 (TRN: 10547708940001). Log in to <strong>EmaraTax (eservices.tax.gov.ae)</strong> immediately to pay or file a reconsideration. Do not ignore — further penalties may accrue.</div>
+  <div class="alert alert-amber">⚠️ <strong>Bank account not yet opened.</strong> You cannot receive or send AED business payments without one. Open your Ajman Free Zone business bank account as soon as possible and update this dashboard.</div>
+
+  <div class="section">Entity Details</div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="dg">
+      <span class="dg-k">Entity</span><span class="dg-v">The Right Click Projects F.Z.C</span>
+      <span class="dg-k">License No.</span><span class="dg-v">49346</span>
+      <span class="dg-k">Free Zone / Emirate</span><span class="dg-v">Ajman Free Zone, Ajman</span>
+      <span class="dg-k">Shareholders</span><span class="dg-v">Tanisha Hussain Venkani 50% · Badruddin Khimani 50%</span>
+      <span class="dg-k">Incorporated</span><span class="dg-v">3 December 2025</span>
+      <span class="dg-k">License Expiry</span><span class="dg-v" style="color:var(--amber);font-weight:700">2 December 2026 — renew before this date</span>
+      <span class="dg-k">CT TRN</span><span class="dg-v">10547708940001</span>
+      <span class="dg-k">CT Registration</span><span class="dg-v">Effective 1 December 2025</span>
+      <span class="dg-k">1st CT Period</span><span class="dg-v">1 Dec 2025 – 31 Dec 2026 (Jan–Dec cycle)</span>
+      <span class="dg-k">CT Return Due</span><span class="dg-v" style="font-weight:700">30 September 2027</span>
+      <span class="dg-k">VAT</span><span class="dg-v">Not registered (income below threshold)</span>
+      <span class="dg-k">Record Retention</span><span class="dg-v">Minimum 7 years from end of tax period</span>
+      <span class="dg-k">Outstanding</span><span class="dg-v" style="color:var(--red);font-weight:700">AED 10,000 penalty — pay via EmaraTax</span>
+    </div>
+  </div>
+
+  <div class="section">Compliance — UAE</div>
+  <div id="uae-dl"></div>
+
+  <div class="section">What To Do Next</div>
+  <div class="card">
+    <div class="action"><div class="anum">1</div><div><strong>Pay AED 10,000 penalty NOW</strong> — Log in to EmaraTax portal. Go to My Payments. Pay or submit a reconsideration request if you believe it was issued in error. Reference: TRN 10547708940001.</div></div>
+    <div class="action"><div class="anum">2</div><div><strong>Open UAE business bank account</strong> — Required to operate. Bring your License, Certificate of Incorporation, EID, and passport. Many Ajman FZC companies use Emirates NBD, Mashreq, or RAK Bank.</div></div>
+    <div class="action"><div class="anum">3</div><div><strong>Renew license by 2 Dec 2026</strong> — Contact Ajman Free Zone at fza.ae or 8002392. Start the process 4–6 weeks before expiry.</div></div>
+    <div class="action"><div class="anum">4</div><div><strong>Set up bookkeeping</strong> — The FTA requires you to keep accounting records (balance sheet, P&amp;L, fixed assets, salaries) for 7 years. Start tracking all income and expenses in this dashboard or Zoho Books UAE as soon as the bank account is open.</div></div>
+    <div class="action"><div class="anum">5</div><div><strong>CT Return — Period 1</strong> — Due 30 Sep 2027 for the period ending 31 Dec 2026. Close your books by Jan 2027. Consider engaging a UAE accountant by mid-2027 — this is your first CT filing and the FTA will audit carefully.</div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     USA
+══════════════════════════════════════════════════════════ -->
+<div id="pane-usa" class="tab-pane">
+  <div class="entity-header">
+    <div class="entity-stripe" style="background:var(--usa)"></div>
+    <div>
+      <div class="entity-name">USA — The Right Click Projects LLC</div>
+      <div class="entity-sub">Wyoming LLC · EIN: 38-6371454 · Mercury Bank · Self-managed · Foreign-owned disregarded entity</div>
+    </div>
+  </div>
+
+  <div class="alert alert-green">✅ <strong>Form 1120 + 5472 (Tax Year 2025) filed</strong> — Faxed to IRS on 17 March 2026, ahead of the 15 April 2026 deadline. Zero income / zero tax. ✓</div>
+
+  <div class="filter-bar" style="margin-bottom:18px">
+    <div class="filter-group">
+      <button class="filter-btn active" onclick="setFilter('usa','monthly',this)">Monthly</button>
+      <button class="filter-btn" onclick="setFilter('usa','quarterly',this)">Quarterly</button>
+      <button class="filter-btn" onclick="setFilter('usa','yearly',this)">Yearly</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)">
+      Year <select class="fselect" id="usa-year" onchange="renderUSA()" style="padding:5px 8px;font-size:12px;width:auto">
+        <option value="2026">2026</option>
+        <option value="2025">2025</option>
+        <option value="2027">2027</option>
+      </select>
+    </div>
+    <span style="font-size:11px;color:var(--muted-light)">Data from Mercury CSV uploads</span>
+  </div>
+  <div id="usa-filtered-view"></div>
+
+  <div class="section">Entity Details</div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="dg">
+      <span class="dg-k">Entity</span><span class="dg-v">The Right Click Projects LLC</span>
+      <span class="dg-k">EIN</span><span class="dg-v">38-6371454</span>
+      <span class="dg-k">State</span><span class="dg-v">Wyoming</span>
+      <span class="dg-k">Sole member</span><span class="dg-v">Tanisha Hussain Venkani (India, 100%)</span>
+      <span class="dg-k">Formed</span><span class="dg-v">24 September 2025</span>
+      <span class="dg-k">Tax year</span><span class="dg-v">January – December</span>
+      <span class="dg-k">Form 1120+5472 (2025)</span><span class="dg-v" style="color:var(--green);font-weight:700">Filed 17 March 2026 ✓ — Zero income, zero tax</span>
+      <span class="dg-k">BOI / FinCEN</span><span class="dg-v">Not required — US-formed entity (FinCEN March 2025 ruling)</span>
+      <span class="dg-k">Bank</span><span class="dg-v">Mercury</span>
+      <span class="dg-k">Registered Agent</span><span class="dg-v">Republic Registered Agent LLC, Casper WY</span>
+    </div>
+  </div>
+
+  <div class="section">Compliance — USA</div>
+  <div id="usa-dl"></div>
+
+  <div class="section">What To Do Next</div>
+  <div class="card">
+    <div class="action"><div class="anum">1</div><div><strong>Wyoming Annual Report</strong> — Due around 1 September 2026. File at Wyoming Secretary of State (sos.wyo.gov). Fee: ~$60 minimum. Missing this leads to administrative dissolution of your LLC.</div></div>
+    <div class="action"><div class="anum">2</div><div><strong>Track 2026 income via Mercury</strong> — Export CSV monthly and log here so your Form 1120+5472 for tax year 2026 is easy to prepare. Due 15 April 2027.</div></div>
+    <div class="action"><div class="anum">3</div><div><strong>1099-NEC</strong> — If you pay any US-based contractor $600+ in a calendar year, issue them a 1099-NEC and file a copy with the IRS by 31 January the following year.</div></div>
+    <div class="action"><div class="anum">4</div><div><strong>Keep records</strong> — Retain all receipts, contracts, and bank statements. The Part V statement for Form 5472 requires you to document all transactions between you (the foreign owner) and the LLC.</div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     CALENDAR
+══════════════════════════════════════════════════════════ -->
+<div id="pane-calendar" class="tab-pane">
+  <div class="section">Master Compliance Calendar — All Three Countries</div>
+  <p style="font-size:12px;color:var(--muted);margin-bottom:16px">Sorted by date. Tick "Mark done" when each obligation is completed. All dates confirmed by you — verify with authorities before acting.</p>
+  <div id="cal-all"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     UPLOAD DATA
+══════════════════════════════════════════════════════════ -->
+<div id="pane-upload" class="tab-pane">
+
+  <!-- ZOHO BOOKS -->
+  <div class="section">Zoho Books — India Sales Summary (PDF)</div>
+  <div class="card" style="margin-bottom:20px">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.6">
+      In Zoho Books → Reports → Sales Summary → set date range to one month → Export PDF. Upload below. The dashboard will extract the month, invoice count, and total sales automatically.
+    </div>
+    <div id="zoho-drop" style="border:2px dashed var(--border);border-radius:10px;padding:32px;text-align:center;cursor:pointer;transition:all .2s;background:var(--bg)" onclick="document.getElementById('zoho-file').click()" ondragover="dragOver(event,'zoho-drop')" ondragleave="dragLeave('zoho-drop')" ondrop="dropFile(event,'zoho')">
+      <div style="font-size:28px;margin-bottom:8px">📄</div>
+      <div style="font-size:14px;font-weight:600;color:var(--text)">Drop Zoho Sales Summary PDF here</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px">or click to browse · One month per file</div>
+      <input type="file" id="zoho-file" accept=".pdf" style="display:none" onchange="handleFile(event,'zoho')">
+    </div>
+    <div id="zoho-status" style="margin-top:10px;font-size:13px;display:none"></div>
+
+    <div id="zoho-history-wrap" style="margin-top:20px;display:none">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-light);margin-bottom:10px">Imported months</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <thead><tr><th>Month</th><th>Invoices</th><th style="text-align:right">Total Sales (INR)</th><th style="text-align:right">FY Running Total</th><th style="text-align:right">GST Limit (₹20L)</th><th></th></tr></thead>
+          <tbody id="zoho-history"></tbody>
+        </table>
+      </div>
+      <div id="zoho-gst-bar-wrap" style="margin-top:16px">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px">
+          <span>FY Income vs GST Threshold</span>
+          <span id="zoho-gst-pct"></span>
+        </div>
+        <div style="background:var(--border);border-radius:6px;height:10px;overflow:hidden">
+          <div id="zoho-gst-bar" style="height:100%;border-radius:6px;transition:width .4s;background:var(--status-green)"></div>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:5px">₹20,00,000 = GST registration required. ₹12,00,000 = new tax regime zero-tax threshold.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MERCURY -->
+  <div class="section">Mercury Bank — USA Transactions (CSV)</div>
+  <div class="card">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.6">
+      In Mercury → Transactions → filter by month → Export CSV. Upload below. The dashboard will parse all transactions and group by month automatically.
+    </div>
+    <div id="mercury-drop" style="border:2px dashed var(--border);border-radius:10px;padding:32px;text-align:center;cursor:pointer;transition:all .2s;background:var(--bg)" onclick="document.getElementById('mercury-file').click()" ondragover="dragOver(event,'mercury-drop')" ondragleave="dragLeave('mercury-drop')" ondrop="dropFile(event,'mercury')">
+      <div style="font-size:28px;margin-bottom:8px">📊</div>
+      <div style="font-size:14px;font-weight:600;color:var(--text)">Drop Mercury CSV here</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px">or click to browse · Can contain multiple months</div>
+      <input type="file" id="mercury-file" accept=".csv,.xlsx,.xls" style="display:none" onchange="handleFile(event,'mercury')">
+    </div>
+    <div id="mercury-status" style="margin-top:10px;font-size:13px;display:none"></div>
+
+    <div id="mercury-history-wrap" style="margin-top:20px;display:none">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-light);margin-bottom:10px">Transactions by month</div>
+      <div class="tbl-wrap" style="margin:0">
+        <table>
+          <thead><tr><th>Month</th><th style="text-align:right">Money In (USD)</th><th style="text-align:right">Money Out (USD)</th><th style="text-align:right">Net</th><th>Transactions</th></tr></thead>
+          <tbody id="mercury-history"></tbody>
+        </table>
+      </div>
+      <div id="mercury-txn-wrap" style="margin-top:20px">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-light);margin-bottom:10px">All transactions</div>
+        <div class="tbl-wrap" style="margin:0">
+          <table>
+            <thead><tr><th>Date</th><th>Description</th><th style="text-align:right">Amount (USD)</th><th>Direction</th></tr></thead>
+            <tbody id="mercury-txns"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</div><!-- /content -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+// ─── DEADLINES ──────────────────────────────────────────────────────────────
+// All dates are as confirmed by Tanisha Venkani from official documents.
+// NEVER change these without verification from official government sources.
+const DEADLINES = [
+  // INDIA
+  {id:'in-adv-q1',c:'India',name:'India Advance Tax Q1 Instalment (if applicable)',date:'2026-06-15',note:'Only if total tax liability >₹10,000 for FY. Likely nil if income stays below ₹12L under new regime.'},
+  {id:'in-itr-2526',c:'India',name:'ITR Filing — FY 2025-26 (AY 2026-27)',date:'2026-07-31',note:'Tanisha Venkani · Sole proprietorship · File at incometax.gov.in · Export Zoho Books P&L first'},
+  {id:'in-adv-q2',c:'India',name:'India Advance Tax Q2 Instalment (if applicable)',date:'2026-09-15',note:'Monitor income against ₹12L threshold'},
+  {id:'in-adv-q3',c:'India',name:'India Advance Tax Q3 Instalment (if applicable)',date:'2026-12-15',note:'Monitor income against ₹12L threshold'},
+  {id:'in-adv-q4',c:'India',name:'India Advance Tax Q4 Instalment (if applicable)',date:'2027-03-15',note:'Final instalment for FY 2026-27'},
+  {id:'in-itr-2627',c:'India',name:'ITR Filing — FY 2026-27 (AY 2027-28)',date:'2027-07-31',note:'Sole proprietorship · Zoho Books export'},
+  // UAE
+  {id:'uae-penalty',c:'UAE',name:'Pay AED 10,000 CT Late Registration Penalty',date:'2026-06-24',note:'OUTSTANDING — Log in to EmaraTax (eservices.tax.gov.ae) to pay or dispute. TRN: 10547708940001',urgent:true},
+  {id:'uae-license',c:'UAE',name:'UAE License Renewal — Ajman Free Zone',date:'2026-12-02',note:'License No. 49346 · Contact fza.ae or 8002392 · Start 4–6 weeks early'},
+  {id:'uae-ct-close',c:'UAE',name:'UAE CT Period 1 Closes — Close Your Books',date:'2026-12-31',note:'First CT period ends. Ensure all 2026 income/expenses are recorded. TRN: 10547708940001'},
+  {id:'uae-ct-return',c:'UAE',name:'UAE Corporate Tax Return — Period 1',date:'2027-09-30',note:'File via EmaraTax · TRN: 10547708940001 · Period: 1 Dec 2025–31 Dec 2026 · Consider UAE accountant'},
+  // USA
+  {id:'usa-wy',c:'USA',name:'Wyoming Annual Report',date:'2026-09-01',note:'File at sos.wyo.gov · Fee ~$60 · The Right Click Projects LLC · EIN: 38-6371454 · Failure = dissolution'},
+  {id:'usa-1120-2026',c:'USA',name:'Form 1120 + 5472 — Tax Year 2026',date:'2027-04-15',note:'Foreign-owned disregarded entity info return · EIN: 38-6371454 · Prepare from Mercury records'},
+];
+
+// ─── STATE ──────────────────────────────────────────────────────────────────
+function load(){try{return JSON.parse(localStorage.getItem('trcp-v1')||'{}')}catch(e){return{}}}
+function save(){localStorage.setItem('trcp-v1',JSON.stringify(S))}
+let S=load();
+if(!S.entries){S.entries={india:[],uae:[],usa:[]}}
+if(!S.done){S.done={}}
+if(!S.zoho){S.zoho=[]}       // [{month,year,invoiceCount,totalSales,uploadedAt}]
+if(!S.mercury){S.mercury=[]} // [{date,desc,amount,direction}]
+
+// ─── HELPERS ─────────────────────────────────────────────────────────────────
+function todayStr(){return new Date().toISOString().split('T')[0]}
+function daysUntil(ds){
+  const d=new Date(ds),n=new Date();
+  d.setHours(0,0,0,0);n.setHours(0,0,0,0);
+  return Math.round((d-n)/864e5);
+}
+function statusClass(days,urgent){
+  if(days<0||urgent&&days<=0)return'red';
+  if(days<=30)return'amber';
+  return'green';
+}
+function badgeTxt(days){
+  if(days<0)return Math.abs(days)+'d overdue';
+  if(days===0)return'TODAY';
+  if(days===1)return'Tomorrow';
+  return days+'d';
+}
+function getYM(){const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')}
+function fxINR(){return parseFloat(document.getElementById('fx-inr').value)||84}
+function fxAED(){return parseFloat(document.getElementById('fx-aed').value)||3.67}
+
+// ─── DEADLINE CARD ──────────────────────────────────────────────────────────
+function dlCard(d,showCountry){
+  const days=daysUntil(d.date);
+  const done=!!S.done[d.id];
+  const sc=done?'done':(d.urgent&&days<=0?'red':statusClass(days));
+  const bc=done?'done':sc;
+  const bt=done?'✓ Done':badgeTxt(days);
+  const ctag=showCountry?`<span class="ctag ctag-${d.c.toLowerCase()}">${d.c}</span>`:'' ;
+  return`<div class="dl-card ${sc}" id="dlc-${d.id}">
+    <div class="dl-left">
+      <span class="badge ${bc}">${bt}</span>
+      <span class="dl-date">${d.date}</span>
+    </div>
+    <div class="dl-info">
+      <div class="dl-name">${ctag}${d.name}</div>
+      <div class="dl-note">${d.note}</div>
+    </div>
+    <button class="done-btn${done?' active':''}" onclick="toggleDone('${d.id}')">${done?'✓ Done':'Mark done'}</button>
+  </div>`;
+}
+
+function toggleDone(id){S.done[id]=!S.done[id];save();render()}
+
+// ─── ADD ENTRY ───────────────────────────────────────────────────────────────
+function addEntry(c){
+  const map={india:['in-d','in-t','in-a','in-desc'],uae:['uae-d','uae-t','uae-a','uae-desc'],usa:['usa-d','usa-t','usa-a','usa-desc']};
+  const [di,ti,ai,dsi]=map[c];
+  const date=document.getElementById(di).value;
+  const type=document.getElementById(ti).value;
+  const amount=parseFloat(document.getElementById(ai).value);
+  const desc=document.getElementById(dsi).value.trim();
+  if(!date||isNaN(amount)||amount<=0){alert('Please enter a valid date and amount.');return}
+  S.entries[c].push({id:Date.now(),date,type,amount,desc});
+  save();
+  document.getElementById(ai).value='';
+  document.getElementById(dsi).value='';
+  render();
+}
+
+function delEntry(c,id){if(!confirm('Delete this entry?'))return;S.entries[c]=S.entries[c].filter(e=>e.id!=id);save();render()}
+
+// ─── CALC TOTALS ─────────────────────────────────────────────────────────────
+function calcTotals(c){
+  const entries=S.entries[c]||[];
+  const now=new Date();
+  const ym=getYM();
+  let fyS,fyE;
+  if(c==='india'){
+    const yr=now.getMonth()>=3?now.getFullYear():now.getFullYear()-1;
+    fyS=`${yr}-04-01`;fyE=`${yr+1}-03-31`;
+  } else {
+    fyS=`${now.getFullYear()}-01-01`;fyE=`${now.getFullYear()}-12-31`;
+  }
+  const mInc=entries.filter(e=>e.type==='income'&&e.date.startsWith(ym)).reduce((s,e)=>s+e.amount,0);
+  const yInc=entries.filter(e=>e.type==='income'&&e.date>=fyS&&e.date<=fyE).reduce((s,e)=>s+e.amount,0);
+  const yExp=entries.filter(e=>e.type==='expense'&&e.date>=fyS&&e.date<=fyE).reduce((s,e)=>s+e.amount,0);
+  return{mInc,yInc,yExp,net:yInc-yExp};
+}
+
+// ─── RENDER ROWS ─────────────────────────────────────────────────────────────
+function renderRows(c,tbodyId,cur){
+  const rows=[...(S.entries[c]||[])].sort((a,b)=>b.date.localeCompare(a.date));
+  const tb=document.getElementById(tbodyId);
+  if(!rows.length){tb.innerHTML=`<tr><td colspan="5" class="empty">No entries yet. Add your first entry above.</td></tr>`;return}
+  tb.innerHTML=rows.map(e=>`<tr>
+    <td>${e.date}</td>
+    <td>${e.desc||'—'}</td>
+    <td style="color:${e.type==='income'?'var(--green)':'var(--red)'};font-weight:500">${e.type==='income'?'Income':'Expense'}</td>
+    <td style="text-align:right;font-weight:500">${cur}${Number(e.amount).toLocaleString()}</td>
+    <td><button class="btn-del" onclick="delEntry('${c}',${e.id})" title="Delete">✕</button></td>
+  </tr>`).join('');
+}
+
+// ─── RENDER STATS ────────────────────────────────────────────────────────────
+function statCard(label,value,sub,color){
+  return`<div class="stat"><div class="stat-label">${label}</div><div class="stat-value"${color?` style="color:${color}"`:''}>${value}</div>${sub?`<div class="stat-sub">${sub}</div>`:''}</div>`;
+}
+
+function renderStats(c,containerId,cur,colorVar,fyLabel){
+  const t=calcTotals(c);
+  document.getElementById(containerId).innerHTML=
+    statCard('Income This Month',cur+t.mInc.toLocaleString(),'',colorVar)+
+    statCard('Income This '+fyLabel,cur+t.yInc.toLocaleString(),'',colorVar)+
+    statCard('Expenses This '+fyLabel,cur+t.yExp.toLocaleString(),'')+
+    statCard('Net This '+fyLabel,cur+t.net.toLocaleString(),'',t.net>=0?'var(--green)':'var(--red)')+
+    statCard('Transactions',(S.entries[c]||[]).length+' entries','All time');
+}
+
+// ─── RENDER COMPLIANCE ───────────────────────────────────────────────────────
+function renderDL(country,containerId,showC){
+  const el=document.getElementById(containerId);
+  if(!el)return;
+  const ds=DEADLINES.filter(d=>d.c===country).sort((a,b)=>a.date.localeCompare(b.date));
+  el.innerHTML=ds.map(d=>dlCard(d,showC)).join('');
+}
+
+// ─── RENDER OVERVIEW ─────────────────────────────────────────────────────────
+function renderOverview(){
+  const inr=fxINR(),aed=fxAED();
+  const now2=new Date();
+  const fyYear=now2.getMonth()>=3?now2.getFullYear():now2.getFullYear()-1;
+  const calYear=now2.getFullYear();
+  const ym=getYM();
+
+  // India — Zoho uploads only
+  const indiaTotal=(S.zoho||[]).filter(z=>(z.year===fyYear&&z.month>=4)||(z.year===fyYear+1&&z.month<=3)).reduce((s,z)=>s+z.totalSales,0);
+  const indiaMonth=(S.zoho||[]).filter(z=>z.year===parseInt(ym.slice(0,4))&&z.month===parseInt(ym.slice(5))).reduce((s,z)=>s+z.totalSales,0);
+
+  // USA — Mercury uploads only
+  const usaTotal=(S.mercury||[]).filter(t=>t.date.startsWith(calYear+'')&&t.direction==='in').reduce((s,t)=>s+t.amount,0);
+  const usaMonth=(S.mercury||[]).filter(t=>t.date.startsWith(ym)&&t.direction==='in').reduce((s,t)=>s+t.amount,0);
+  const usaExp=(S.mercury||[]).filter(t=>t.date.startsWith(calYear+'')&&t.direction==='out').reduce((s,t)=>s+Math.abs(t.amount),0);
+
+  // UAE — no data source yet
+  const uaeTotal=0;
+
+  const mUSD=(indiaMonth/inr)+usaMonth;
+  const yUSD=(indiaTotal/inr)+usaTotal;
+
+  document.getElementById('ov-stats').innerHTML=
+    statCard('Combined Income — Month','$'+Math.round(mUSD).toLocaleString(),'All countries in USD')+
+    statCard('Combined Income — Year','$'+Math.round(yUSD).toLocaleString(),'Manual + imported data')+
+    statCard('India (INR)','₹'+indiaTotal.toLocaleString('en-IN'),'FY YTD · Zoho Books','var(--india)')+
+    statCard('UAE (AED)','AED 0','No bank data yet','var(--uae)')+
+    statCard('USA (USD)','$'+usaTotal.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),'Jan–Dec YTD · Mercury','var(--usa)');
+
+  // Alerts
+  let alerts='';
+  if(!S.done['uae-penalty']){
+    alerts+=`<div class="alert alert-red">🚨 <strong>UAE — Action Required:</strong> AED 10,000 CT late registration penalty is outstanding (issued 24 Jun 2026). Log in to EmaraTax immediately to pay or dispute.</div>`;
+  }
+  const wy=DEADLINES.find(d=>d.id==='usa-wy');
+  const wyD=daysUntil(wy.date);
+  if(!S.done['usa-wy']&&wyD<=60&&wyD>=0){
+    alerts+=`<div class="alert alert-amber">⚠️ <strong>USA — ${wyD} days:</strong> Wyoming Annual Report due ${wy.date}. File at sos.wyo.gov (~$60 fee).</div>`;
+  }
+  const itr=DEADLINES.find(d=>d.id==='in-itr-2526');
+  const itrD=daysUntil(itr.date);
+  if(!S.done['in-itr-2526']&&itrD<=45&&itrD>=0){
+    alerts+=`<div class="alert alert-amber">⚠️ <strong>India — ${itrD} days:</strong> ITR FY 2025-26 due ${itr.date}. Export Zoho Books P&L and file on incometax.gov.in.</div>`;
+  }
+  document.getElementById('ov-alerts').innerHTML=alerts;
+
+  // Upcoming deadlines — show next 8 undone sorted by date
+  const sorted=[...DEADLINES].sort((a,b)=>a.date.localeCompare(b.date));
+  const undone=sorted.filter(d=>!S.done[d.id]).slice(0,10);
+  const done=sorted.filter(d=>S.done[d.id]);
+  let html=undone.map(d=>dlCard(d,true)).join('');
+  if(done.length){
+    html+=`<div style="margin-top:20px;padding-top:14px;border-top:1px solid var(--border);font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px">Completed</div>`;
+    html+=done.map(d=>dlCard(d,true)).join('');
+  }
+  document.getElementById('ov-deadlines').innerHTML=html||'<div class="empty">All deadlines marked done 🎉</div>';
+}
+
+// ─── MAIN RENDER ─────────────────────────────────────────────────────────────
+function render(){
+  renderOverview();
+  renderIndia();
+  renderDL('India','india-dl',false);
+  renderDL('UAE','uae-dl',false);
+  renderUSA();
+  renderDL('USA','usa-dl',false);
+  // Calendar — all sorted
+  const sorted=[...DEADLINES].sort((a,b)=>a.date.localeCompare(b.date));
+  document.getElementById('cal-all').innerHTML=sorted.map(d=>dlCard(d,true)).join('');
+  // Timestamp
+  document.getElementById('ts').textContent='Last updated '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+}
+
+// ─── FILTER STATE ────────────────────────────────────────────────────────────
+const FILTERS={india:'monthly',usa:'monthly'};
+
+function setFilter(country,period,btn){
+  FILTERS[country]=period;
+  btn.closest('.filter-bar').querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  if(country==='india')renderIndia();
+  else renderUSA();
+}
+
+// ─── INDIA FILTER VIEW ────────────────────────────────────────────────────────
+function renderIndia(){
+  const el=document.getElementById('india-filtered-view');
+  if(!el)return;
+  const fyEnd=parseInt(document.getElementById('india-fy')?.value||2026);
+  const fyStart=fyEnd-1;
+  // FY months: Apr(fyStart)..Mar(fyEnd)
+  const fyMonths=[];
+  for(let m=4;m<=12;m++)fyMonths.push({y:fyStart,m});
+  for(let m=1;m<=3;m++)fyMonths.push({y:fyEnd,m});
+
+  const data=S.zoho||[];
+  const inFY=data.filter(z=>fyMonths.some(fm=>fm.y===z.year&&fm.m===z.month));
+
+  if(data.length===0){
+    el.innerHTML=`<div class="no-data"><strong>No Zoho data uploaded yet</strong>Go to Upload Data tab → drop your Zoho Books Sales Summary PDF (one month at a time).</div>`;
+    return;
+  }
+  if(inFY.length===0){
+    el.innerHTML=`<div class="no-data"><strong>No data for FY ${fyStart}–${String(fyEnd).slice(2)}</strong>Upload Zoho PDFs for this period in the Upload Data tab.</div>`;
+    return;
+  }
+
+  const total=inFY.reduce((s,z)=>s+z.totalSales,0);
+  const invoices=inFY.reduce((s,z)=>s+z.invoiceCount,0);
+  const gstPct=(total/2000000*100).toFixed(1);
+
+  const period=FILTERS.india;
+  let rows='';
+
+  if(period==='monthly'){
+    rows=fyMonths.map(({y,m})=>{
+      const z=inFY.find(d=>d.year===y&&d.month===m);
+      if(!z)return`<tr><td style="color:var(--muted-light)">${MONTHS[m-1]} ${y}</td><td>—</td><td style="text-align:right;color:var(--muted-light)">—</td></tr>`;
+      return`<tr><td><strong>${MONTHS[m-1]} ${y}</strong></td><td style="color:var(--muted)">${z.invoiceCount} invoices</td><td style="text-align:right;font-weight:600;color:var(--india)">₹${z.totalSales.toLocaleString('en-IN')}</td></tr>`;
+    }).join('');
+    el.innerHTML=`
+      <div class="sum-grid">
+        <div class="sum-card"><div class="sum-label">FY ${fyStart}–${String(fyEnd).slice(2)} Revenue</div><div class="sum-value" style="color:var(--india)">₹${total.toLocaleString('en-IN')}</div><div class="sum-sub">${invoices} invoices</div></div>
+        <div class="sum-card"><div class="sum-label">GST Progress</div><div class="sum-value" style="color:${parseFloat(gstPct)>90?'var(--status-red)':parseFloat(gstPct)>70?'var(--status-amber)':'var(--status-green)'}">${gstPct}%</div><div class="sum-sub">of ₹20L threshold</div></div>
+        <div class="sum-card"><div class="sum-label">Months Uploaded</div><div class="sum-value">${inFY.length}</div><div class="sum-sub">of 12 months</div></div>
+      </div>
+      <div class="tbl-wrap"><table><thead><tr><th>Month</th><th>Invoices</th><th style="text-align:right">Revenue (INR)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  } else if(period==='quarterly'){
+    const quarters=[
+      {label:'Q1 — Apr–Jun',months:[4,5,6],year:fyStart},
+      {label:'Q2 — Jul–Sep',months:[7,8,9],year:fyStart},
+      {label:'Q3 — Oct–Dec',months:[10,11,12],year:fyStart},
+      {label:'Q4 — Jan–Mar',months:[1,2,3],year:fyEnd},
+    ];
+    rows=quarters.map(q=>{
+      const qData=inFY.filter(z=>q.months.includes(z.month)&&z.year===q.year);
+      const qTotal=qData.reduce((s,z)=>s+z.totalSales,0);
+      const qInv=qData.reduce((s,z)=>s+z.invoiceCount,0);
+      if(qTotal===0)return`<tr><td><strong>${q.label}</strong></td><td>—</td><td style="text-align:right;color:var(--muted-light)">—</td></tr>`;
+      return`<tr><td><strong>${q.label}</strong></td><td style="color:var(--muted)">${qInv} invoices</td><td style="text-align:right;font-weight:600;color:var(--india)">₹${qTotal.toLocaleString('en-IN')}</td></tr>`;
+    }).join('');
+    el.innerHTML=`
+      <div class="sum-grid">
+        <div class="sum-card"><div class="sum-label">FY ${fyStart}–${String(fyEnd).slice(2)} Revenue</div><div class="sum-value" style="color:var(--india)">₹${total.toLocaleString('en-IN')}</div><div class="sum-sub">${invoices} invoices</div></div>
+        <div class="sum-card"><div class="sum-label">GST Progress</div><div class="sum-value" style="color:${parseFloat(gstPct)>90?'var(--status-red)':parseFloat(gstPct)>70?'var(--status-amber)':'var(--status-green)'}">${gstPct}%</div><div class="sum-sub">of ₹20L threshold</div></div>
+        <div class="sum-card"><div class="sum-label">Avg per Quarter</div><div class="sum-value">₹${Math.round(total/4).toLocaleString('en-IN')}</div><div class="sum-sub">based on full FY data</div></div>
+      </div>
+      <div class="tbl-wrap"><table><thead><tr><th>Quarter</th><th>Invoices</th><th style="text-align:right">Revenue (INR)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  } else {
+    // Yearly — group all data by fiscal year
+    const byFY={};
+    (S.zoho||[]).forEach(z=>{
+      const fy=z.month>=4?z.year:z.year-1;
+      if(!byFY[fy])byFY[fy]={total:0,inv:0};
+      byFY[fy].total+=z.totalSales;byFY[fy].inv+=z.invoiceCount;
+    });
+    rows=Object.entries(byFY).sort().map(([fy,d])=>`<tr><td><strong>FY ${fy}–${String(parseInt(fy)+1).slice(2)}</strong></td><td style="color:var(--muted)">${d.inv} invoices</td><td style="text-align:right;font-weight:600;color:var(--india)">₹${d.total.toLocaleString('en-IN')}</td></tr>`).join('');
+    el.innerHTML=`
+      <div class="sum-grid">
+        <div class="sum-card"><div class="sum-label">Total Revenue (all time)</div><div class="sum-value" style="color:var(--india)">₹${(S.zoho||[]).reduce((s,z)=>s+z.totalSales,0).toLocaleString('en-IN')}</div><div class="sum-sub">${(S.zoho||[]).reduce((s,z)=>s+z.invoiceCount,0)} invoices</div></div>
+      </div>
+      <div class="tbl-wrap"><table><thead><tr><th>Fiscal Year</th><th>Invoices</th><th style="text-align:right">Revenue (INR)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+}
+
+// ─── USA FILTER VIEW ──────────────────────────────────────────────────────────
+function renderUSA(){
+  const el=document.getElementById('usa-filtered-view');
+  if(!el)return;
+  const year=parseInt(document.getElementById('usa-year')?.value||new Date().getFullYear());
+  const data=(S.mercury||[]).filter(t=>t.date.startsWith(year+''));
+  const period=FILTERS.usa;
+
+  if((S.mercury||[]).length===0){
+    el.innerHTML=`<div class="no-data"><strong>No Mercury data uploaded yet</strong>Go to Upload Data tab → drop your Mercury transaction CSV.</div>`;
+    return;
+  }
+  if(data.length===0){
+    el.innerHTML=`<div class="no-data"><strong>No Mercury data for ${year}</strong>Upload a Mercury CSV for this year in the Upload Data tab.</div>`;
+    return;
+  }
+
+  const totalIn=data.filter(t=>t.direction==='in').reduce((s,t)=>s+t.amount,0);
+  const totalOut=data.filter(t=>t.direction==='out').reduce((s,t)=>s+Math.abs(t.amount),0);
+  const net=totalIn-totalOut;
+  const fmt=n=>'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+  const summaryCards=`<div class="sum-grid">
+    <div class="sum-card"><div class="sum-label">Revenue ${year}</div><div class="sum-value" style="color:var(--status-green)">${fmt(totalIn)}</div><div class="sum-sub">${data.filter(t=>t.direction==='in').length} transactions</div></div>
+    <div class="sum-card"><div class="sum-label">Expenses ${year}</div><div class="sum-value" style="color:var(--status-red)">${fmt(totalOut)}</div><div class="sum-sub">${data.filter(t=>t.direction==='out').length} transactions</div></div>
+    <div class="sum-card"><div class="sum-label">Net ${year}</div><div class="sum-value" style="color:${net>=0?'var(--status-green)':'var(--status-red)'}">${net<0?'-':''}${fmt(net)}</div><div class="sum-sub">Revenue minus expenses</div></div>
+  </div>`;
+
+  let rows='';
+  if(period==='monthly'){
+    for(let m=1;m<=12;m++){
+      const key=`${year}-${String(m).padStart(2,'0')}`;
+      const md=data.filter(t=>t.date.startsWith(key));
+      const mIn=md.filter(t=>t.direction==='in').reduce((s,t)=>s+t.amount,0);
+      const mOut=md.filter(t=>t.direction==='out').reduce((s,t)=>s+Math.abs(t.amount),0);
+      const mNet=mIn-mOut;
+      if(md.length===0)rows+=`<tr><td style="color:var(--muted-light)">${MONTHS[m-1]}</td><td>—</td><td>—</td><td>—</td></tr>`;
+      else rows+=`<tr><td><strong>${MONTHS[m-1]}</strong></td><td style="color:var(--status-green);font-weight:600">${fmt(mIn)}</td><td style="color:var(--status-red)">${fmt(mOut)}</td><td style="font-weight:600;color:${mNet>=0?'var(--status-green)':'var(--status-red)'}">${mNet<0?'-':''}${fmt(mNet)}</td></tr>`;
+    }
+    el.innerHTML=summaryCards+`<div class="tbl-wrap"><table><thead><tr><th>Month</th><th>Revenue</th><th>Expenses</th><th>Net</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  } else if(period==='quarterly'){
+    const qs=[[1,2,3],[4,5,6],[7,8,9],[10,11,12]];
+    rows=qs.map((ms,i)=>{
+      const qd=data.filter(t=>ms.includes(parseInt(t.date.slice(5,7))));
+      const qIn=qd.filter(t=>t.direction==='in').reduce((s,t)=>s+t.amount,0);
+      const qOut=qd.filter(t=>t.direction==='out').reduce((s,t)=>s+Math.abs(t.amount),0);
+      const qNet=qIn-qOut;
+      if(qd.length===0)return`<tr><td style="color:var(--muted-light)">Q${i+1} (${MONTHS[ms[0]-1]}–${MONTHS[ms[2]-1]})</td><td>—</td><td>—</td><td>—</td></tr>`;
+      return`<tr><td><strong>Q${i+1} — ${MONTHS[ms[0]-1]}–${MONTHS[ms[2]-1]}</strong></td><td style="color:var(--status-green);font-weight:600">${fmt(qIn)}</td><td style="color:var(--status-red)">${fmt(qOut)}</td><td style="font-weight:600;color:${qNet>=0?'var(--status-green)':'var(--status-red)'}">${qNet<0?'-':''}${fmt(qNet)}</td></tr>`;
+    }).join('');
+    el.innerHTML=summaryCards+`<div class="tbl-wrap"><table><thead><tr><th>Quarter</th><th>Revenue</th><th>Expenses</th><th>Net</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  } else {
+    const byYear={};
+    (S.mercury||[]).forEach(t=>{const y=t.date.slice(0,4);if(!byYear[y])byYear[y]={in:0,out:0};if(t.direction==='in')byYear[y].in+=t.amount;else byYear[y].out+=Math.abs(t.amount);});
+    rows=Object.entries(byYear).sort().map(([y,d])=>{const n=d.in-d.out;return`<tr><td><strong>${y}</strong></td><td style="color:var(--status-green);font-weight:600">${fmt(d.in)}</td><td style="color:var(--status-red)">${fmt(d.out)}</td><td style="font-weight:600;color:${n>=0?'var(--status-green)':'var(--status-red)'}">${n<0?'-':''}${fmt(n)}</td></tr>`}).join('');
+    el.innerHTML=`<div class="tbl-wrap"><table><thead><tr><th>Year</th><th>Revenue</th><th>Expenses</th><th>Net</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+}
+
+// ─── TAB SWITCHING ────────────────────────────────────────────────────────────
+function switchTab(el){
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('pane-'+el.dataset.tab).classList.add('active');
+}
+
+// ─── UPLOAD — DRAG & DROP HELPERS ────────────────────────────────────────────
+function dragOver(e,id){e.preventDefault();document.getElementById(id).style.borderColor='var(--accent)';document.getElementById(id).style.background='var(--usa-bg)'}
+function dragLeave(id){document.getElementById(id).style.borderColor='var(--border)';document.getElementById(id).style.background='var(--bg)'}
+function dropFile(e,type){e.preventDefault();dragLeave(type+'-drop');const f=e.dataTransfer.files[0];if(f)processFile(f,type)}
+function handleFile(e,type){const f=e.target.files[0];if(f)processFile(f,type)}
+
+function showStatus(type,msg,isError){
+  const el=document.getElementById(type+'-status');
+  el.style.display='block';
+  el.style.color=isError?'var(--status-red)':'var(--status-green)';
+  el.textContent=msg;
+}
+
+// ─── ZOHO PDF PARSER ─────────────────────────────────────────────────────────
+async function parseZohoPDF(file){
+  try{
+    if(typeof pdfjsLib==='undefined'){showStatus('zoho','PDF.js not loaded — try refreshing the page.',true);return}
+    pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const buf=await file.arrayBuffer();
+    const pdf=await pdfjsLib.getDocument({data:buf}).promise;
+    let text='';
+    for(let i=1;i<=pdf.numPages;i++){
+      const pg=await pdf.getPage(i);
+      const ct=await pg.getTextContent();
+      text+=ct.items.map(x=>x.str).join(' ')+' ';
+    }
+
+    // Extract date range: "From 01/05/2026 To 31/05/2026"
+    const dm=text.match(/From\s+(\d{2})\/(\d{2})\/(\d{4})/i);
+    if(!dm){showStatus('zoho','Could not find date range in this PDF. Make sure it is a Zoho Sales Summary report.',true);return null}
+    const month=parseInt(dm[2]);
+    const year=parseInt(dm[3]);
+
+    // Extract TOTAL line: "TOTAL 6 ₹2,11,000.00 ..."
+    // Amount format may use Indian numbering: 2,11,000
+    const tm=text.match(/TOTAL\s+(\d+)\s+[₹\s]*([\d,]+\.\d{2})/i);
+    if(!tm){showStatus('zoho','Could not find TOTAL row in this PDF.',true);return null}
+    const invoiceCount=parseInt(tm[1]);
+    const totalSales=parseFloat(tm[2].replace(/,/g,''));
+
+    return{month,year,invoiceCount,totalSales};
+  }catch(err){showStatus('zoho','Error reading PDF: '+err.message,true);return null}
+}
+
+// ─── MERCURY CSV PARSER ───────────────────────────────────────────────────────
+function parseMercuryCSV(text){
+  const lines=text.trim().split(/\r?\n/);
+  if(lines.length<2)return[];
+
+  // Parse header row — handle quoted fields
+  const parseRow=row=>{
+    const result=[];let cur='';let inQ=false;
+    for(let i=0;i<row.length;i++){
+      const c=row[i];
+      if(c==='"'&&inQ&&row[i+1]==='"'){cur+='"';i++}
+      else if(c==='"'){inQ=!inQ}
+      else if(c===','&&!inQ){result.push(cur.trim());cur=''}
+      else cur+=c;
+    }
+    result.push(cur.trim());
+    return result;
+  };
+
+  const headers=parseRow(lines[0]).map(h=>h.toLowerCase().replace(/"/g,''));
+  // Mercury CSV columns: Date, Description, Amount, Status, Note (vary by export version)
+  const dateIdx=headers.findIndex(h=>h.includes('date'));
+  const descIdx=headers.findIndex(h=>h.includes('description')||h.includes('memo')||h.includes('payee'));
+  const amtIdx=headers.findIndex(h=>h.includes('amount'));
+
+  if(dateIdx<0||amtIdx<0){return null} // not a recognisable format
+
+  const txns=[];
+  for(let i=1;i<lines.length;i++){
+    if(!lines[i].trim())continue;
+    const cols=parseRow(lines[i]);
+    const rawDate=(cols[dateIdx]||'').replace(/"/g,'').trim();
+    const desc=(cols[descIdx]||'').replace(/"/g,'').trim()||'—';
+    const rawAmt=(cols[amtIdx]||'').replace(/[$,"]/g,'').trim();
+    const amount=parseFloat(rawAmt);
+    if(!rawDate||isNaN(amount))continue;
+    // Normalise date to YYYY-MM-DD
+    let date=rawDate;
+    if(/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(rawDate)){
+      const[m,d,y]=rawDate.split('/');date=`${y}-${m.padStart(2,'0')}-${d.padStart(2,'0')}`;
+    } else if(/^\d{2}-\d{2}-\d{4}$/.test(rawDate)){
+      // Mercury format: MM-DD-YYYY
+      const[m,d,y]=rawDate.split('-');date=`${y}-${m}-${d}`;
+    }
+    txns.push({date,desc,amount,direction:amount>=0?'in':'out'});
+  }
+  return txns;
+}
+
+// ─── PROCESS UPLOADED FILE ────────────────────────────────────────────────────
+async function processFile(file,type){
+  if(type==='zoho'){
+    showStatus('zoho','Reading PDF…',false);
+    const result=await parseZohoPDF(file);
+    if(!result)return;
+    const key=`${result.year}-${String(result.month).padStart(2,'0')}`;
+    // Remove existing entry for same month if re-uploading
+    S.zoho=S.zoho.filter(z=>!(z.year===result.year&&z.month===result.month));
+    S.zoho.push({...result,uploadedAt:new Date().toISOString()});
+    S.zoho.sort((a,b)=>a.year!==b.year?a.year-b.year:a.month-b.month);
+    save();
+    showStatus('zoho',`✓ Imported ${MONTHS[result.month-1]} ${result.year} — ₹${result.totalSales.toLocaleString('en-IN')} · ${result.invoiceCount} invoices`,false);
+    renderUpload();
+    renderOverview();
+  } else {
+    showStatus('mercury','Reading CSV…',false);
+    const text=await file.text();
+    const txns=parseMercuryCSV(text);
+    if(!txns){showStatus('mercury','Could not read this file. Please export as CSV from Mercury → Transactions → Export.',true);return}
+    if(txns.length===0){showStatus('mercury','No transactions found in this file.',true);return}
+    // Merge — replace any dates already in store that overlap with this file's date range
+    const newDates=new Set(txns.map(t=>t.date));
+    S.mercury=S.mercury.filter(t=>!newDates.has(t.date));
+    S.mercury.push(...txns);
+    S.mercury.sort((a,b)=>a.date.localeCompare(b.date));
+    save();
+    showStatus('mercury',`✓ Imported ${txns.length} transactions`,false);
+    renderUpload();
+    renderOverview();
+  }
+}
+
+// ─── RENDER UPLOAD TAB ────────────────────────────────────────────────────────
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+function renderUpload(){
+  const now=new Date();
+  const fyYear=now.getMonth()>=3?now.getFullYear():now.getFullYear()-1;
+
+  // ── Zoho history
+  const zh=document.getElementById('zoho-history-wrap');
+  if(zh) zh.style.display=S.zoho.length>0?'block':'none';
+  if(S.zoho.length>0){
+    const ztb=document.getElementById('zoho-history');
+    let running=0;
+    if(ztb) ztb.innerHTML=S.zoho.map(z=>{
+      const inFY=(z.year===fyYear&&z.month>=4)||(z.year===fyYear+1&&z.month<=3);
+      if(inFY)running+=z.totalSales;
+      const pct=Math.min(100,(running/2000000)*100);
+      return`<tr>
+        <td><strong>${MONTHS[z.month-1]} ${z.year}</strong></td>
+        <td>${z.invoiceCount}</td>
+        <td style="text-align:right;font-weight:600;color:var(--india)">₹${z.totalSales.toLocaleString('en-IN')}</td>
+        <td style="text-align:right">₹${running.toLocaleString('en-IN')}</td>
+        <td style="text-align:right">${pct.toFixed(1)}%<span style="color:var(--muted-light);font-size:11px"> of ₹20L</span></td>
+        <td><button class="btn-del" onclick="deleteZoho(${z.year},${z.month})" title="Remove">✕</button></td>
+      </tr>`;
+    }).join('');
+    const totalFY=S.zoho.filter(z=>(z.year===fyYear&&z.month>=4)||(z.year===fyYear+1&&z.month<=3)).reduce((s,z)=>s+z.totalSales,0);
+    const gstPct=Math.min(100,(totalFY/2000000)*100);
+    const barEl=document.getElementById('zoho-gst-bar');
+    const pctEl=document.getElementById('zoho-gst-pct');
+    if(barEl){barEl.style.width=gstPct+'%';barEl.style.background=gstPct>90?'var(--status-red)':gstPct>70?'var(--status-amber)':'var(--status-green)';}
+    if(pctEl)pctEl.textContent=`₹${totalFY.toLocaleString('en-IN')} of ₹20,00,000 (${gstPct.toFixed(1)}%)`;
+  }
+
+  // ── Mercury history
+  const mw=document.getElementById('mercury-history-wrap');
+  if(mw) mw.style.display=S.mercury.length>0?'block':'none';
+  if(S.mercury.length>0){
+
+  // Group by month
+  const byMonth={};
+  S.mercury.forEach(t=>{
+    const ym=t.date.slice(0,7);
+    if(!byMonth[ym])byMonth[ym]={in:0,out:0,count:0};
+    if(t.direction==='in')byMonth[ym].in+=t.amount;
+    else byMonth[ym].out+=Math.abs(t.amount);
+    byMonth[ym].count++;
+  });
+
+  const mh=document.getElementById('mercury-history');
+  if(mh)mh.innerHTML=Object.entries(byMonth).sort().map(([ym,d])=>{
+    const [y,m]=ym.split('-');
+    const net=d.in-d.out;
+    return`<tr>
+      <td><strong>${MONTHS[parseInt(m)-1]} ${y}</strong></td>
+      <td style="text-align:right;color:var(--status-green);font-weight:600">$${d.in.toLocaleString('en-US',{maximumFractionDigits:2})}</td>
+      <td style="text-align:right;color:var(--status-red)">$${d.out.toLocaleString('en-US',{maximumFractionDigits:2})}</td>
+      <td style="text-align:right;font-weight:600;color:${net>=0?'var(--status-green)':'var(--status-red)'}">$${net.toLocaleString('en-US',{maximumFractionDigits:2})}</td>
+      <td style="color:var(--muted)">${d.count} txns</td>
+    </tr>`;
+  }).join('');
+
+  // All transactions
+  const mt=document.getElementById('mercury-txns');
+  if(mt)mt.innerHTML=[...S.mercury].reverse().map(t=>`<tr>
+    <td>${t.date}</td>
+    <td style="max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.desc}</td>
+    <td style="text-align:right;font-weight:600;color:${t.direction==='in'?'var(--status-green)':'var(--status-red)'}">
+      ${t.direction==='in'?'+':'-'}$${Math.abs(t.amount).toLocaleString('en-US',{maximumFractionDigits:2})}
+    </td>
+    <td><span class="badge ${t.direction==='in'?'green':'red'}" style="font-size:10px">${t.direction==='in'?'Money in':'Money out'}</span></td>
+  </tr>`).join('');
+  } // end if mercury
+} // end renderUpload
+
+function deleteZoho(year,month){
+  if(!confirm('Remove '+MONTHS[month-1]+' '+year+' from imported data?'))return;
+  S.zoho=S.zoho.filter(z=>!(z.year===year&&z.month===month));
+  save();renderUpload();renderOverview();
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+renderUpload();
+render();
+</script>
+</body>
+</html>
